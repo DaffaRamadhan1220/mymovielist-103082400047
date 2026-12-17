@@ -19,6 +19,17 @@ class FilmController extends GetxController {
     'Sci-Fi',
   ];
 
+  /// Menampilkan snackbar jika aplikasi tidak sedang menjalankan unit test.
+  void _tampilkanSnackbar(String judul, String pesan) {
+    if (Get.testMode) return;
+
+    Get.snackbar(
+      judul,
+      pesan,
+      snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
   /// Mengambil daftar film berdasarkan filter genre.
   List<Film> get filmTerfilter {
     if (filterGenre.value.isEmpty) {
@@ -51,30 +62,27 @@ class FilmController extends GetxController {
   void tambahFilm(Film film) {
     // Memeriksa judul film.
     if (film.judul.trim().length < 2) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Judul film minimal 2 karakter.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
 
     // Memeriksa genre film.
     if (!daftarGenre.contains(film.genre)) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Genre film tidak valid.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
 
     // Memeriksa rentang rating.
     if (film.rating < 0 || film.rating > 10) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Rating harus berada di antara 0 sampai 10.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
@@ -85,10 +93,9 @@ class FilmController extends GetxController {
     );
 
     if (idSudahAda) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Film dengan ID tersebut sudah tersedia.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
@@ -96,10 +103,9 @@ class FilmController extends GetxController {
     // Menambahkan film ke daftar.
     daftarFilm.add(film);
 
-    Get.snackbar(
+    _tampilkanSnackbar(
       'Berhasil',
       'Film "${film.judul}" berhasil ditambahkan.',
-      snackPosition: SnackPosition.BOTTOM,
     );
   }
 
@@ -110,40 +116,36 @@ class FilmController extends GetxController {
     );
 
     if (index == -1) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Film tidak ditemukan.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
 
     // Validasi judul.
     if (updatedFilm.judul.trim().length < 2) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Judul film minimal 2 karakter.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
 
     // Validasi genre.
     if (!daftarGenre.contains(updatedFilm.genre)) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Genre film tidak valid.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
 
     // Validasi rating.
     if (updatedFilm.rating < 0 || updatedFilm.rating > 10) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Rating harus berada di antara 0 sampai 10.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
@@ -151,10 +153,9 @@ class FilmController extends GetxController {
     // Memperbarui data film.
     daftarFilm[index] = updatedFilm;
 
-    Get.snackbar(
+    _tampilkanSnackbar(
       'Berhasil',
       'Film berhasil diperbarui.',
-      snackPosition: SnackPosition.BOTTOM,
     );
   }
 
@@ -165,10 +166,9 @@ class FilmController extends GetxController {
     );
 
     if (index == -1) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Film tidak ditemukan.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
@@ -177,10 +177,9 @@ class FilmController extends GetxController {
 
     daftarFilm.removeAt(index);
 
-    Get.snackbar(
+    _tampilkanSnackbar(
       'Berhasil',
       'Film "$judulFilm" berhasil dihapus.',
-      snackPosition: SnackPosition.BOTTOM,
     );
   }
 
@@ -191,10 +190,9 @@ class FilmController extends GetxController {
     );
 
     if (index == -1) {
-      Get.snackbar(
+      _tampilkanSnackbar(
         'Gagal',
         'Film tidak ditemukan.',
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
@@ -204,10 +202,9 @@ class FilmController extends GetxController {
       posterPath: path,
     );
 
-    Get.snackbar(
+    _tampilkanSnackbar(
       'Berhasil',
       'Poster film berhasil diperbarui.',
-      snackPosition: SnackPosition.BOTTOM,
     );
   }
 
@@ -241,10 +238,9 @@ class FilmController extends GetxController {
     daftarFilm.clear();
     filterGenre.value = '';
 
-    Get.snackbar(
+    _tampilkanSnackbar(
       'Informasi',
       'Seluruh daftar film berhasil dikosongkan.',
-      snackPosition: SnackPosition.BOTTOM,
     );
   }
 }
