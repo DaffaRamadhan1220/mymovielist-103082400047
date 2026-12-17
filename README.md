@@ -57,6 +57,9 @@ Screenshot berikut berasal dari aplikasi yang benar-benar dijalankan pada perang
 
 ![Profil](docs/screenshots/05-profil.png)
 
+### 6. Kamera
+![Kamera MyMovieList](docs/screenshots/06-kamera.png)
+
 ## Teknologi yang Digunakan
 
 | Teknologi | Kegunaan |
