@@ -70,6 +70,7 @@ void main() {
 
     test('Menolak ID film yang duplikat', () {
       controller.tambahFilm(buatFilm());
+
       controller.tambahFilm(
         buatFilm(judul: 'Film Kedua'),
       );
@@ -120,6 +121,46 @@ void main() {
       controller.hapusFilm('1');
 
       expect(controller.daftarFilm, isEmpty);
+    });
+
+    test('Tidak menghapus film jika ID tidak ditemukan', () {
+      controller.tambahFilm(buatFilm());
+
+      controller.hapusFilm('999');
+
+      expect(controller.daftarFilm.length, 1);
+    });
+  });
+
+  group('Pengujian validasi updateFilm', () {
+    test('Menolak pembaruan dengan genre tidak valid', () {
+      controller.tambahFilm(buatFilm());
+
+      controller.updateFilm(
+        buatFilm(genre: 'Romance'),
+      );
+
+      expect(controller.daftarFilm.first.genre, 'Sci-Fi');
+    });
+
+    test('Menolak pembaruan dengan rating di bawah 0', () {
+      controller.tambahFilm(buatFilm());
+
+      controller.updateFilm(
+        buatFilm(rating: -1),
+      );
+
+      expect(controller.daftarFilm.first.rating, 9.0);
+    });
+
+    test('Menolak pembaruan dengan rating di atas 10', () {
+      controller.tambahFilm(buatFilm());
+
+      controller.updateFilm(
+        buatFilm(rating: 11),
+      );
+
+      expect(controller.daftarFilm.first.rating, 9.0);
     });
   });
 
@@ -212,6 +253,18 @@ void main() {
       controller.hapusPosterPath('1');
 
       expect(controller.daftarFilm.first.posterPath, isNull);
+    });
+
+    test('Tidak mengubah poster jika ID tidak ditemukan', () {
+      controller.setPosterPath('999', '/poster/film.jpg');
+
+      expect(controller.daftarFilm, isEmpty);
+    });
+
+    test('Tidak menghapus poster jika ID tidak ditemukan', () {
+      controller.hapusPosterPath('999');
+
+      expect(controller.daftarFilm, isEmpty);
     });
   });
 }
